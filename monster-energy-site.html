@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Monster Energy — Unleash The Beast</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --green: #00FF41;
+    --dark-green: #00CC33;
+    --black: #080808;
+    --near-black: #111111;
+    --card-bg: #141414;
+    --text: #e8e8e8;
+    --muted: #888;
+    --white: #ffffff;
+    --red: #FF2222;
+    --gold: #FFD700;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(8,8,8,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,255,65,0.08);
+  }
+
+  .nav-logo {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 2rem;
+    color: var(--green);
+    letter-spacing: 0.05em;
+    text-shadow: 0 0 20px rgba(0,255,65,0.5);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--white); }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 36px;
+  }
+
+  nav ul li a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  nav ul li a:hover { color: var(--green); }
+
+  .nav-cta {
+    background: var(--green);
+    color: var(--black) !important;
+    padding: 10px 24px;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    font-family: 'Barlow Condensed', sans-serif !important;
+    font-weight: 900 !important;
+    font-size: 0.8rem !important;
+    letter-spacing: 0.2em !important;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--dark-green) !important;
+    color: var(--black) !important;
+    transform: translateY(-1px);
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(0,255,65,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(0,255,65,0.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* Big background M */
+  #hero::after {
+    content: 'M';
+    position: absolute;
+    right: -2%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: clamp(300px, 45vw, 700px);
+    color: rgba(0,255,65,0.03);
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--green);
+    color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    margin-bottom: 28px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .hero-headline {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: clamp(3.5rem, 7vw, 7rem);
+    line-height: 0.92;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    animation: fadeDown 0.7s 0.1s ease both;
+  }
+
+  .hero-headline .accent {
+    color: var(--green);
+    text-shadow: 0 0 40px rgba(0,255,65,0.4);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-top: 28px;
+    max-width: 440px;
+    animation: fadeDown 0.7s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    margin-top: 44px;
+    animation: fadeDown 0.7s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--green);
+    color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    border: none;
+    cursor: pointer;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    background: var(--dark-green);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,255,65,0.3);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--green);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 15px 36px;
+    border: 1px solid rgba(0,255,65,0.4);
+    cursor: pointer;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--green);
+    background: rgba(0,255,65,0.08);
+  }
+
+  /* Hero can visual */
+  .hero-visual {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .can-wrapper {
+    position: relative;
+    animation: floatCan 4s ease-in-out infinite;
+  }
+
+  .can-svg {
+    width: clamp(180px, 22vw, 320px);
+    filter: drop-shadow(0 20px 60px rgba(0,255,65,0.35)) drop-shadow(0 0 20px rgba(0,255,65,0.15));
+  }
+
+  .can-glow-ring {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 30px;
+    background: radial-gradient(ellipse, rgba(0,255,65,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulseGlow 4s ease-in-out infinite;
+  }
+
+  .energy-sparks {
+    position: absolute;
+    inset: -40px;
+    pointer-events: none;
+  }
+
+  .spark {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 6px 2px rgba(0,255,65,0.8);
+  }
+
+  .spark:nth-child(1) { top: 15%; left: 10%; animation: sparkFloat 3s 0s ease-in-out infinite; }
+  .spark:nth-child(2) { top: 25%; right: 12%; width: 3px; height: 3px; animation: sparkFloat 3.5s 0.5s ease-in-out infinite; }
+  .spark:nth-child(3) { bottom: 30%; left: 5%; animation: sparkFloat 2.8s 1s ease-in-out infinite; }
+  .spark:nth-child(4) { top: 60%; right: 8%; animation: sparkFloat 4s 0.3s ease-in-out infinite; }
+  .spark:nth-child(5) { bottom: 15%; right: 20%; width: 3px; height: 3px; animation: sparkFloat 3.2s 0.8s ease-in-out infinite; }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    border-top: 1px solid rgba(0,255,65,0.1);
+    border-bottom: 1px solid rgba(0,255,65,0.1);
+    background: rgba(0,255,65,0.02);
+    padding: 28px 48px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 2.4rem;
+    color: var(--green);
+    text-shadow: 0 0 20px rgba(0,255,65,0.3);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .stat-divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(0,255,65,0.15);
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 48px; }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--green);
+  }
+
+  .section-title {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: clamp(2.2rem, 4vw, 4rem);
+    color: var(--white);
+    text-transform: uppercase;
+    line-height: 0.95;
+    margin-bottom: 20px;
+  }
+
+  .section-title .g { color: var(--green); }
+
+  /* ── PRODUCTS ── */
+  #products { background: var(--near-black); }
+
+  .products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 60px;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .product-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 36px 24px 28px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s, border-color 0.3s;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  }
+
+  .product-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(0,255,65,0.06) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .product-card:hover { transform: translateY(-6px); border-color: rgba(0,255,65,0.25); }
+  .product-card:hover::before { opacity: 1; }
+
+  .product-tag {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 900;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    clip-path: polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%);
+  }
+
+  .tag-new { background: var(--green); color: var(--black); }
+  .tag-hot { background: var(--red); color: var(--white); }
+  .tag-zero { background: var(--muted); color: var(--black); }
+  .tag-ltd { background: var(--gold); color: var(--black); }
+
+  .product-can-area {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .product-can {
+    width: 60px;
+    transition: transform 0.3s;
+  }
+
+  .product-card:hover .product-can { transform: scale(1.1) rotate(-3deg); }
+
+  .product-name {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 1.3rem;
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .product-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+
+  .product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .product-price {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: var(--green);
+  }
+
+  .product-price span {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .add-btn {
+    background: var(--green);
+    color: var(--black);
+    border: none;
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 1.3rem;
+    font-weight: 700;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .add-btn:hover { background: var(--dark-green); transform: scale(1.1); }
+
+  /* ── PROMO BANNER ── */
+  #promo {
+    background: var(--green);
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .promo-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 500px;
+    align-items: stretch;
+  }
+
+  .promo-content {
+    padding: 80px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .promo-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(0,0,0,0.5);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .promo-label::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 1px;
+    background: rgba(0,0,0,0.4);
+  }
+
+  .promo-headline {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 5.5rem);
+    color: var(--black);
+    text-transform: uppercase;
+    line-height: 0.9;
+    margin-bottom: 24px;
+  }
+
+  .promo-body {
+    font-size: 1.05rem;
+    color: rgba(0,0,0,0.65);
+    line-height: 1.6;
+    margin-bottom: 40px;
+    max-width: 380px;
+  }
+
+  .btn-dark {
+    background: var(--black);
+    color: var(--green);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    border: none;
+    cursor: pointer;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    align-self: flex-start;
+  }
+
+  .btn-dark:hover {
+    background: #1a1a1a;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    transform: translateY(-2px);
+  }
+
+  .promo-visual {
+    background: rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .promo-visual::before {
+    content: '30%';
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 18rem;
+    color: rgba(0,0,0,0.08);
+    position: absolute;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .promo-badge {
+    position: relative;
+    z-index: 2;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: var(--black);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    animation: rotateSlow 20s linear infinite;
+  }
+
+  .promo-badge-percent {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 4.5rem;
+    color: var(--green);
+    line-height: 1;
+    text-shadow: 0 0 20px rgba(0,255,65,0.4);
+  }
+
+  .promo-badge-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* ── WHY MONSTER ── */
+  #why { background: var(--black); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 60px;
+  }
+
+  .why-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .feature-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 28px 24px;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .feature-card:hover { border-color: rgba(0,255,65,0.2); transform: translateY(-4px); }
+
+  .feature-icon {
+    font-size: 2rem;
+    margin-bottom: 14px;
+  }
+
+  .feature-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .feature-desc {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .why-text-side .section-label { margin-bottom: 20px; }
+
+  .why-quote {
+    border-left: 3px solid var(--green);
+    padding-left: 24px;
+    margin-top: 36px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  .why-quote .author {
+    display: block;
+    font-style: normal;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-top: 12px;
+    font-weight: 700;
+  }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials {
+    background: var(--near-black);
+    border-top: 1px solid rgba(0,255,65,0.06);
+    border-bottom: 1px solid rgba(0,255,65,0.06);
+  }
+
+  .testimonials-header { text-align: center; margin-bottom: 60px; }
+  .testimonials-header .section-label { justify-content: center; }
+  .testimonials-header .section-label::before { display: none; }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .review-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 32px 28px;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+    position: relative;
+    transition: border-color 0.3s;
+  }
+
+  .review-card:hover { border-color: rgba(0,255,65,0.15); }
+
+  .review-stars {
+    color: var(--gold);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .review-text {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.65;
+    margin-bottom: 24px;
+  }
+
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .author-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--green), var(--dark-green));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--black);
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .author-role {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ── BUILD PLAN (HIDDEN DOC) ── */
+  #plan {
+    background: var(--black);
+    border-top: 2px solid var(--green);
+  }
+
+  .plan-intro {
+    max-width: 700px;
+    margin-bottom: 60px;
+  }
+
+  .plan-intro p {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-top: 16px;
+  }
+
+  .plan-phases {
+    display: grid;
+    gap: 0;
+  }
+
+  .phase {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 40px 0;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .phase-number {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 5rem;
+    color: rgba(0,255,65,0.1);
+    line-height: 1;
+    user-select: none;
+  }
+
+  .phase-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+
+  .phase-title {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 1.8rem;
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    line-height: 1;
+  }
+
+  .phase-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    max-width: 600px;
+  }
+
+  .phase-items {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .phase-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--text);
+    line-height: 1.45;
+  }
+
+  .phase-item::before {
+    content: '→';
+    color: var(--green);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── PROMPTS SECTION ── */
+  #prompts { background: var(--near-black); }
+
+  .prompts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 50px;
+  }
+
+  .prompt-card {
+    background: #0d0d0d;
+    border: 1px solid rgba(0,255,65,0.12);
+    padding: 28px;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+    position: relative;
+  }
+
+  .prompt-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--green), transparent);
+  }
+
+  .prompt-type {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 900;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .prompt-type-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px rgba(0,255,65,0.8);
+    flex-shrink: 0;
+    animation: blinkDot 2s ease-in-out infinite;
+  }
+
+  .prompt-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 14px;
+  }
+
+  .prompt-text {
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    color: #7CFC00;
+    background: rgba(0,255,65,0.04);
+    border: 1px solid rgba(0,255,65,0.08);
+    padding: 16px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050505;
+    padding: 60px 48px 32px;
+    border-top: 1px solid rgba(0,255,65,0.08);
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand p {
+    font-size: 0.87rem;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-top: 16px;
+    max-width: 280px;
+  }
+
+  .footer-col h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 18px;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    font-size: 0.87rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--white); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy {
+    font-size: 0.78rem;
+    color: rgba(136,136,136,0.6);
+  }
+
+  .footer-legal {
+    display: flex;
+    gap: 24px;
+  }
+
+  .footer-legal a {
+    font-size: 0.75rem;
+    color: rgba(136,136,136,0.5);
+    text-decoration: none;
+  }
+  .footer-legal a:hover { color: var(--muted); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes floatCan {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50%       { transform: translateY(-18px) rotate(2deg); }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.5; transform: translateX(-50%) scaleX(0.8); }
+    50%       { opacity: 1; transform: translateX(-50%) scaleX(1.1); }
+  }
+
+  @keyframes sparkFloat {
+    0%, 100% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+    30%       { opacity: 1; }
+    60%       { opacity: 0.8; transform: translate(8px, -12px) scale(1.2); }
+    100%      { opacity: 0; transform: translate(4px, -20px) scale(0.5); }
+  }
+
+  @keyframes rotateSlow {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  @keyframes blinkDot {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.3; }
+  }
+
+  /* Scrolling marquee */
+  .marquee-section {
+    overflow: hidden;
+    background: var(--green);
+    padding: 14px 0;
+    white-space: nowrap;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+  }
+
+  .marquee-track {
+    display: inline-flex;
+    animation: marquee 25s linear infinite;
+  }
+
+  .marquee-item {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--black);
+    padding: 0 32px;
+  }
+
+  .marquee-item::before {
+    content: '✦';
+    margin-right: 32px;
+    color: rgba(0,0,0,0.3);
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── UTILITIES ── */
+  .text-center { text-align: center; }
+  .mt-8 { margin-top: 8px; }
+  .mt-16 { margin-top: 16px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">M<span>ONSTER</span></a>
+  <ul>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#promo">Deals</a></li>
+    <li><a href="#why">Why Monster</a></li>
+    <li><a href="#plan">Build Plan</a></li>
+    <li><a href="#prompts">Prompts</a></li>
+    <li><a href="#products" class="nav-cta">Shop Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <span class="hero-badge">🔥 New Drop — Summer 2025</span>
+    <h1 class="hero-headline">
+      Fuel The<br>
+      <span class="accent">Beast</span><br>
+      Within
+    </h1>
+    <p class="hero-sub">
+      Not your average energy. Monster delivers an insane energy blend built for athletes, gamers, creators, and anyone who refuses to dial it back.
+    </p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Shop The Range</a>
+      <a href="#why" class="btn-outline">Learn More</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="can-wrapper">
+      <!-- SVG Monster Can -->
+      <svg class="can-svg" viewBox="0 0 120 280" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="canGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%"   stop-color="#1a1a1a"/>
+            <stop offset="30%"  stop-color="#2a2a2a"/>
+            <stop offset="70%"  stop-color="#1a1a1a"/>
+            <stop offset="100%" stop-color="#0d0d0d"/>
+          </linearGradient>
+          <linearGradient id="topGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%"   stop-color="#444"/>
+            <stop offset="100%" stop-color="#222"/>
+          </linearGradient>
+          <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%"   stop-color="#00FF41" stop-opacity="0.9"/>
+            <stop offset="50%"  stop-color="#00FF41"/>
+            <stop offset="100%" stop-color="#00CC33" stop-opacity="0.7"/>
+          </linearGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <!-- Can body -->
+        <rect x="10" y="30" width="100" height="220" rx="12" fill="url(#canGrad)"/>
+        <!-- Top ellipse -->
+        <ellipse cx="60" cy="30" rx="50" ry="10" fill="url(#topGrad)"/>
+        <!-- Bottom ellipse -->
+        <ellipse cx="60" cy="250" rx="50" ry="10" fill="#111"/>
+        <!-- Green stripe -->
+        <rect x="10" y="80" width="100" height="4" fill="url(#greenGrad)" opacity="0.9"/>
+        <rect x="10" y="86" width="100" height="1" fill="#00FF41" opacity="0.3"/>
+        <!-- M Claw Logo -->
+        <text x="60" y="185" text-anchor="middle" font-family="'Black Han Sans', sans-serif" font-size="68" fill="url(#greenGrad)" filter="url(#glow)">M</text>
+        <!-- Monster text -->
+        <text x="60" y="210" text-anchor="middle" font-family="'Black Han Sans', sans-serif" font-size="12" fill="#00FF41" letter-spacing="4">MONSTER</text>
+        <text x="60" y="225" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#555" letter-spacing="3">ENERGY DRINK</text>
+        <!-- Tab -->
+        <rect x="48" y="18" width="24" height="8" rx="4" fill="#555"/>
+        <rect x="56" y="14" width="8" height="6" rx="2" fill="#444"/>
+        <!-- Highlight shine -->
+        <rect x="12" y="32" width="8" height="215" rx="4" fill="white" opacity="0.04"/>
+      </svg>
+      <div class="can-glow-ring"></div>
+      <div class="energy-sparks">
+        <div class="spark"></div>
+        <div class="spark"></div>
+        <div class="spark"></div>
+        <div class="spark"></div>
+        <div class="spark"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Unleash The Beast</span>
+    <span class="marquee-item">160mg Caffeine</span>
+    <span class="marquee-item">Sugar Free Options</span>
+    <span class="marquee-item">25+ Flavors</span>
+    <span class="marquee-item">Fuel Your Grind</span>
+    <span class="marquee-item">Free Shipping Over $40</span>
+    <span class="marquee-item">Unleash The Beast</span>
+    <span class="marquee-item">160mg Caffeine</span>
+    <span class="marquee-item">Sugar Free Options</span>
+    <span class="marquee-item">25+ Flavors</span>
+    <span class="marquee-item">Fuel Your Grind</span>
+    <span class="marquee-item">Free Shipping Over $40</span>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-number">160<span style="font-size:1.2rem;color:var(--muted)">mg</span></div>
+    <div class="stat-label">Caffeine Per Can</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-number">25+</div>
+    <div class="stat-label">Flavor Variants</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-number">#2</div>
+    <div class="stat-label">Energy Drink Globally</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-number">40+</div>
+    <div class="stat-label">Countries Sold</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-number">0g</div>
+    <div class="stat-label">Sugar — Zero Line</div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="products-header">
+    <div>
+      <div class="section-label">The Lineup</div>
+      <h2 class="section-title">Choose Your <span class="g">Monster</span></h2>
+    </div>
+    <a href="#" class="btn-outline" style="white-space:nowrap">View All Flavors</a>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- Card 1 -->
+    <div class="product-card">
+      <span class="product-tag tag-new">New</span>
+      <div class="product-can-area">
+        <svg class="product-can" viewBox="0 0 60 140" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="15" width="50" height="110" rx="8" fill="#1a1a1a"/>
+          <ellipse cx="30" cy="15" rx="25" ry="5" fill="#333"/>
+          <ellipse cx="30" cy="125" rx="25" ry="5" fill="#111"/>
+          <text x="30" y="80" text-anchor="middle" font-family="'Black Han Sans',sans-serif" font-size="30" fill="#00FF41">M</text>
+          <rect x="5" y="42" width="50" height="2" fill="#00FF41" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="product-name">Original</div>
+      <div class="product-desc">The one that started it all. Full flavor, full energy, zero compromises.</div>
+      <div class="product-footer">
+        <div class="product-price">$3.49 <span>/ 16oz</span></div>
+        <button class="add-btn">+</button>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="product-card">
+      <span class="product-tag tag-zero">Zero Sugar</span>
+      <div class="product-can-area">
+        <svg class="product-can" viewBox="0 0 60 140" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="15" width="50" height="110" rx="8" fill="#0d2b1a"/>
+          <ellipse cx="30" cy="15" rx="25" ry="5" fill="#1a4d2a"/>
+          <ellipse cx="30" cy="125" rx="25" ry="5" fill="#0a1f12"/>
+          <text x="30" y="80" text-anchor="middle" font-family="'Black Han Sans',sans-serif" font-size="30" fill="#00FF41">M</text>
+          <rect x="5" y="42" width="50" height="2" fill="#00FF41" opacity="0.8"/>
+        </svg>
+      </div>
+      <div class="product-name">Zero Ultra</div>
+      <div class="product-desc">Zero sugar, zero calories. All the monster energy with none of the guilt.</div>
+      <div class="product-footer">
+        <div class="product-price">$3.49 <span>/ 16oz</span></div>
+        <button class="add-btn">+</button>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="product-card">
+      <span class="product-tag tag-hot">Best Seller</span>
+      <div class="product-can-area">
+        <svg class="product-can" viewBox="0 0 60 140" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="15" width="50" height="110" rx="8" fill="#2b0d0d"/>
+          <ellipse cx="30" cy="15" rx="25" ry="5" fill="#4d1a1a"/>
+          <ellipse cx="30" cy="125" rx="25" ry="5" fill="#1f0a0a"/>
+          <text x="30" y="80" text-anchor="middle" font-family="'Black Han Sans',sans-serif" font-size="30" fill="#FF4444">M</text>
+          <rect x="5" y="42" width="50" height="2" fill="#FF4444" opacity="0.7"/>
+        </svg>
+      </div>
+      <div class="product-name">Pipeline Punch</div>
+      <div class="product-desc">Tropical punch passion with Monster's legendary kick. Taste the surf.</div>
+      <div class="product-footer">
+        <div class="product-price">$3.49 <span>/ 16oz</span></div>
+        <button class="add-btn">+</button>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="product-card">
+      <span class="product-tag tag-ltd">Limited</span>
+      <div class="product-can-area">
+        <svg class="product-can" viewBox="0 0 60 140" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="15" width="50" height="110" rx="8" fill="#1a1a2b"/>
+          <ellipse cx="30" cy="15" rx="25" ry="5" fill="#2a2a4d"/>
+          <ellipse cx="30" cy="125" rx="25" ry="5" fill="#0f0f1f"/>
+          <text x="30" y="80" text-anchor="middle" font-family="'Black Han Sans',sans-serif" font-size="30" fill="#7B68EE">M</text>
+          <rect x="5" y="42" width="50" height="2" fill="#7B68EE" opacity="0.7"/>
+        </svg>
+      </div>
+      <div class="product-name">Mango Loco</div>
+      <div class="product-desc">Loco mango juice blend. Refreshing, tropical, and dangerously drinkable.</div>
+      <div class="product-footer">
+        <div class="product-price">$3.99 <span>/ 16oz</span></div>
+        <button class="add-btn">+</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<section id="promo" style="padding:0;">
+  <div class="promo-inner">
+    <div class="promo-content">
+      <div class="promo-label">Limited Time Offer</div>
+      <h2 class="promo-headline">BEAST<br>MODE<br>BUNDLE</h2>
+      <p class="promo-body">
+        Stock up and save. Grab a 12-pack of your favourite Monster variant and unlock 30% off your order automatically at checkout. No codes needed. Offer ends Sunday.
+      </p>
+      <a href="#products" class="btn-dark">Grab the Bundle</a>
+    </div>
+    <div class="promo-visual">
+      <div class="promo-badge">
+        <div class="promo-badge-percent">30%</div>
+        <div class="promo-badge-text">Off 12-Pack</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY MONSTER -->
+<section id="why">
+  <div class="why-text-side">
+    <div class="section-label">Why We Win</div>
+    <h2 class="section-title">Not Just An<br>Energy Drink.<br><span class="g">A Culture.</span></h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-features">
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">Monster Energy Blend</div>
+        <div class="feature-desc">160mg of caffeine paired with taurine, B vitamins, and ginseng for sustained peak performance.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎮</div>
+        <div class="feature-title">Built for All Lifestyles</div>
+        <div class="feature-desc">From esports to motocross to late-night work sessions — Monster fuels every hustle.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧊</div>
+        <div class="feature-title">25+ Flavor Variants</div>
+        <div class="feature-desc">The widest flavor lineup in energy. Original, Ultra, Juice, Hydro, Rehab — your pick.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛒</div>
+        <div class="feature-title">Free Shipping $40+</div>
+        <div class="feature-desc">Stock your fridge without the fees. Free delivery on all orders over $40 nationwide.</div>
+      </div>
+    </div>
+
+    <div>
+      <p style="color:var(--muted);font-size:0.95rem;line-height:1.75;max-width:480px;">
+        Monster Energy isn't sold on compromise. From the aggressive claw logo to the full-throttle ingredient stack — every detail is engineered to push performance to its limit.
+      </p>
+      <p style="color:var(--muted);font-size:0.95rem;line-height:1.75;max-width:480px;margin-top:20px;">
+        We sponsor over 500 athletes worldwide across motorsports, gaming, action sports, and music — because we live the culture we fuel.
+      </p>
+      <blockquote class="why-quote">
+        "Monster isn't a drink. It's the fuel that separates those who grind from those who watch."
+        <span class="author">— Monster Energy Brand Promise</span>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-header">
+    <div class="section-label">Real Reviews</div>
+    <h2 class="section-title">What The <span class="g">Tribe</span> Says</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Been drinking Monster Original since 2010. Nothing else comes close. The energy lasts hours without the crash. It's the only thing that gets me through back-to-back gaming sessions."</p>
+      <div class="review-author">
+        <div class="author-avatar">JK</div>
+        <div>
+          <div class="author-name">Jake K.</div>
+          <div class="author-role">Competitive Gamer</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Ultra White is my go-to for morning gym sessions. Zero sugar, tastes incredible, hits clean. I've tried everything else on the market — Monster wins every time."</p>
+      <div class="review-author">
+        <div class="author-avatar">RL</div>
+        <div>
+          <div class="author-name">Riya L.</div>
+          <div class="author-role">Fitness Athlete</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">"Pipeline Punch is the greatest flavour they've ever made. I order 12-packs online because my local store always sells out. The bundle deal is unbeatable value."</p>
+      <div class="review-author">
+        <div class="author-avatar">DM</div>
+        <div>
+          <div class="author-name">Devon M.</div>
+          <div class="author-role">Skateboarder</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     BUILD PLAN SECTION
+═══════════════════════════════════════════════════════ -->
+<section id="plan">
+  <div class="section-label">For Web Developers</div>
+  <h2 class="section-title">Full Site <span class="g">Build Plan</span></h2>
+  <div class="plan-intro">
+    <p>A structured, phase-by-phase roadmap for building a high-converting Monster Energy website from scratch. Use this as your client blueprint, project scope, or freelance proposal document.</p>
+  </div>
+
+  <div class="plan-phases">
+
+    <!-- PHASE 1 -->
+    <div class="phase">
+      <div>
+        <div class="phase-number">01</div>
+      </div>
+      <div>
+        <div class="phase-label">Phase 1 — Foundation</div>
+        <div class="phase-title">Discovery & Strategy</div>
+        <div class="phase-desc">Before writing a single line of code, nail down the business goals, target audience, and conversion objectives. A high-converting site starts with deep clarity on who it's for and what action it drives.</div>
+        <div class="phase-items">
+          <div class="phase-item">Define primary CTA (Shop / Subscribe / Locate)</div>
+          <div class="phase-item">Audience research: gamers, athletes, students, professionals</div>
+          <div class="phase-item">Competitor analysis: Red Bull, Bang, Celsius sites</div>
+          <div class="phase-item">Conversion goal: product sales, email signups, or retail locator</div>
+          <div class="phase-item">Brand tone: aggressive, bold, underground, energetic</div>
+          <div class="phase-item">Device priority: mobile-first (energy brand = on-the-go)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div class="phase">
+      <div>
+        <div class="phase-number">02</div>
+      </div>
+      <div>
+        <div class="phase-label">Phase 2 — Design</div>
+        <div class="phase-title">Visual Identity & Wireframes</div>
+        <div class="phase-desc">Design the high-impact visual system. Monster's brand is dark, electric green, aggressive. The design must feel like the product — dangerous, high-energy, and unapologetically loud.</div>
+        <div class="phase-items">
+          <div class="phase-item">Color palette: #00FF41 green on near-black backgrounds</div>
+          <div class="phase-item">Typography: Heavy display fonts (Black Han Sans style)</div>
+          <div class="phase-item">Hero section wireframe with dominant product CTA</div>
+          <div class="phase-item">Product card grid layout design</div>
+          <div class="phase-item">Promo banner / urgency strip design</div>
+          <div class="phase-item">Mobile-first breakpoint planning</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 3 -->
+    <div class="phase">
+      <div>
+        <div class="phase-number">03</div>
+      </div>
+      <div>
+        <div class="phase-label">Phase 3 — Build</div>
+        <div class="phase-title">Core Page Development</div>
+        <div class="phase-desc">Build the 5 essential pages every high-converting product site needs. Start with the homepage — it carries the highest traffic and conversion weight — then expand outward.</div>
+        <div class="phase-items">
+          <div class="phase-item">Homepage: Hero + Stats + Products + Promo + Reviews</div>
+          <div class="phase-item">Product listing page with filters (flavor, type, caffeine level)</div>
+          <div class="phase-item">Individual product detail page with ingredients + add-to-cart</div>
+          <div class="phase-item">Cart / Checkout flow (or link to Shopify/WooCommerce)</div>
+          <div class="phase-item">About / Culture page with athlete sponsorships</div>
+          <div class="phase-item">Store locator page (Google Maps embed)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 4 -->
+    <div class="phase">
+      <div>
+        <div class="phase-number">04</div>
+      </div>
+      <div>
+        <div class="phase-label">Phase 4 — Conversion</div>
+        <div class="phase-title">High-Converting Elements</div>
+        <div class="phase-desc">Conversion rate optimization (CRO) is where most sites leave money on the table. These are the specific components proven to turn visitors into buyers for an e-commerce energy drink brand.</div>
+        <div class="phase-items">
+          <div class="phase-item">Sticky nav with persistent "Shop Now" CTA button</div>
+          <div class="phase-item">Urgency marquee: "Free shipping ends tonight" ticker</div>
+          <div class="phase-item">Bundle discounts shown prominently (e.g. 30% off 12-pack)</div>
+          <div class="phase-item">Social proof: star ratings on every product card</div>
+          <div class="phase-item">Pop-up: 10% off first order in exchange for email</div>
+          <div class="phase-item">Trust badges: Free returns, Secure checkout, Fast delivery</div>
+          <div class="phase-item">Flavour quiz: "Find Your Monster" interactive funnel</div>
+          <div class="phase-item">Countdown timer on limited edition products</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 5 -->
+    <div class="phase">
+      <div>
+        <div class="phase-number">05</div>
+      </div>
+      <div>
+        <div class="phase-label">Phase 5 — Performance</div>
+        <div class="phase-title">Speed, SEO & Launch</div>
+        <div class="phase-desc">A beautiful site that loads slowly is a dead site. Optimize for speed, search engines, and analytics before going live. A 1-second delay in page load time reduces conversions by up to 7%.</div>
+        <div class="phase-items">
+          <div class="phase-item">Image compression and WebP format for all product shots</div>
+          <div class="phase-item">Lazy loading on below-the-fold product images</div>
+          <div class="phase-item">Meta titles, descriptions, OG tags for all pages</div>
+          <div class="phase-item">Target keywords: "buy monster energy", "energy drinks online"</div>
+          <div class="phase-item">Google Analytics 4 + Meta Pixel setup</div>
+          <div class="phase-item">Mobile responsiveness QA on iOS + Android</div>
+          <div class="phase-item">Core Web Vitals score target: 90+ on PageSpeed Insights</div>
+          <div class="phase-item">Connect to Shopify / WooCommerce or custom backend</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     PROMPTS SECTION
+═══════════════════════════════════════════════════════ -->
+<section id="prompts">
+  <div class="section-label">AI Prompt Library</div>
+  <h2 class="section-title">Prompts To <span class="g">Build This</span></h2>
+  <p style="color:var(--muted);font-size:0.95rem;max-width:600px;margin-top:12px;line-height:1.7;">
+    Use these prompts with AI tools (Claude, ChatGPT, Cursor, v0) to generate specific sections, copy, and code for the Monster Energy site faster.
+  </p>
+
+  <div class="prompts-grid">
+
+    <div class="prompt-card">
+      <div class="prompt-type"><span class="prompt-type-dot"></span>Hero Section — Copywriting</div>
+      <div class="prompt-title">Hero Headline & Tagline</div>
+      <div class="prompt-text">Write 5 bold, aggressive hero headlines for Monster Energy's website homepage. The brand voice is dark, high-energy, rebellious, and unapologetic. Target audience: 18-35 year old gamers, athletes, and students. Each headline should be 3-6 words max. Include one H1 headline and one 1-sentence subheadline that reinforces the CTA to shop.</div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-type"><span class="prompt-type-dot"></span>Product Cards — Code</div>
+      <div class="prompt-title">Product Grid HTML/CSS</div>
+      <div class="prompt-text">Build a responsive product card grid in pure HTML and CSS for an energy drink website. Dark theme (#111 background, #00FF41 green accents). Each card includes: product name, SVG can illustration, short 1-line description, price, and an add-to-cart "+" button. Use CSS clip-path for angular corners. No frameworks. 4 columns on desktop, 2 on tablet, 1 on mobile.</div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-type"><span class="prompt-type-dot"></span>Email Popup — Conversion</div>
+      <div class="prompt-title">10% Off Signup Popup</div>
+      <div class="prompt-text">Create a high-converting email capture popup for Monster Energy's website in HTML/CSS/JS. Dark design with green (#00FF41) CTA button. Trigger it after 5 seconds. Include: a bold headline ("Get 10% Off Your First Order"), one-line subtext, email input field, CTA button, and a close X button. Store the dismissed state in localStorage so it doesn't reappear. No external libraries.</div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-type"><span class="prompt-type-dot"></span>Promo Banner — Urgency</div>
+      <div class="prompt-title">Countdown Timer Strip</div>
+      <div class="prompt-text">Write JavaScript for a live countdown timer that counts down to midnight tonight. Display it inside a fixed top banner strip on a Monster Energy website. Banner text: "⚡ BEAST MODE BUNDLE — 30% OFF ENDS IN: [HH:MM:SS]". Style: bright green (#00FF41) background, bold black text, full-width, dismissible with X button. Timer should update every second.</div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-type"><span class="prompt-type-dot"></span>SEO — Meta Tags</div>
+      <div class="prompt-title">Homepage Meta & OG Tags</div>
+      <div class="prompt-text">Write complete HTML meta tags for a Monster Energy e-commerce homepage. Include: title tag (under 60 chars), meta description (under 155 chars), Open Graph tags (og:title, og:description, og:image, og:url, og:type), Twitter card tags, and canonical URL. Target keyword: "buy monster energy drinks online". Tone: powerful, action-driven, direct. Do not keyword-stuff.</div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-type"><span class="prompt-type-dot"></span>Flavor Quiz — Interactive</div>
+      <div class="prompt-title">"Find Your Monster" Quiz</div>
+      <div class="prompt-text">Build a 3-question interactive quiz in HTML/CSS/JS called "Find Your Monster". Questions: 1) What are you doing right now? (Gaming / Working out / Studying / Chilling). 2) How hard do you hit? (Max intensity / Medium grind / Easy cruise). 3) Sugar preference? (Full sugar / Zero sugar / Don't care). Based on answers, show a recommended Monster flavor with the product name and a "Shop This Flavor" CTA button. Dark theme, green accents.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="font-size:1.8rem;">M<span>ONSTER</span></a>
+      <p>Unleash the beast. Monster Energy is more than a drink — it's the fuel for those who refuse to stop.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#">Monster Original</a></li>
+        <li><a href="#">Zero Ultra</a></li>
+        <li><a href="#">Juice Monster</a></li>
+        <li><a href="#">Monster Rehab</a></li>
+        <li><a href="#">Hydro</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Monster</a></li>
+        <li><a href="#">Athletes</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Store Locator</a></li>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Monster Energy Company. All rights reserved.</p>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Cookie Settings</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Add to cart flash feedback
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const orig = this.textContent;
+      this.textContent = '✓';
+      this.style.background = '#00CC33';
+      setTimeout(() => {
+        this.textContent = orig;
+        this.style.background = '';
+      }, 900);
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .feature-card, .review-card, .phase, .prompt-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>

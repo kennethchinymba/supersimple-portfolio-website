@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lusaka Vehicle Diagnosis & Auto Mechanics | Reliable Car Repair in Lusaka</title>
+<meta name="description" content="Fast, reliable, and affordable auto repair services in Lusaka, Zambia. Engine diagnostics, brake repair, oil changes, and emergency repairs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #050709;
+    --deep: #0a0e14;
+    --panel: #0f1520;
+    --card: #141c28;
+    --border: #1e2d42;
+    --green: #00e676;
+    --green-dim: #00c05a;
+    --green-glow: rgba(0,230,118,0.15);
+    --blue: #0d47a1;
+    --blue-light: #1565c0;
+    --text: #e8edf5;
+    --muted: #7a8fa8;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE OVERLAY ─────────────── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ─── NAVBAR ────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 70px;
+    background: rgba(5,7,9,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+
+  nav.scrolled {
+    height: 60px;
+    background: rgba(5,7,9,0.98);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    width: 38px;
+    height: 38px;
+    background: var(--green);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .nav-logo-icon svg { width: 22px; height: 22px; }
+
+  .nav-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .nav-logo-text span:first-child {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1px;
+    color: var(--white);
+  }
+
+  .nav-logo-text span:last-child {
+    font-size: 10px;
+    color: var(--green);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--green); }
+
+  .nav-cta {
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn-green {
+    background: var(--green);
+    color: var(--black);
+  }
+
+  .btn-green:hover {
+    background: #33ee8e;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(0,230,118,0.35);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  .btn-wa {
+    background: #25D366;
+    color: #fff;
+  }
+
+  .btn-wa:hover {
+    background: #20bc5a;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+  }
+
+  /* ─── HERO ──────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 5% 80px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(13,71,161,0.2) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(0,230,118,0.07) 0%, transparent 60%),
+      linear-gradient(160deg, #050709 0%, #080d14 50%, #050709 100%);
+    z-index: 0;
+  }
+
+  /* Grid lines effect */
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(30,45,66,0.3) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30,45,66,0.3) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 0;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+  }
+
+  .hero-accent-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--green), transparent);
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,230,118,0.08);
+    border: 1px solid rgba(0,230,118,0.25);
+    color: var(--green);
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeSlideUp 0.6s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 9vw, 96px);
+    line-height: 0.92;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 24px;
+    animation: fadeSlideUp 0.6s 0.1s ease both;
+  }
+
+  .hero-title .accent { color: var(--green); }
+
+  .hero-title .line2 {
+    display: block;
+    color: var(--muted);
+    font-size: clamp(32px, 5.5vw, 60px);
+  }
+
+  .hero-sub {
+    font-size: clamp(15px, 2vw, 18px);
+    color: var(--muted);
+    line-height: 1.65;
+    max-width: 520px;
+    margin-bottom: 40px;
+    font-weight: 400;
+    animation: fadeSlideUp 0.6s 0.2s ease both;
+  }
+
+  .hero-sub strong { color: var(--text); font-weight: 600; }
+
+  .hero-btns {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 56px;
+    animation: fadeSlideUp 0.6s 0.3s ease both;
+  }
+
+  .hero-btns .btn {
+    padding: 14px 28px;
+    font-size: 15px;
+    border-radius: 8px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    animation: fadeSlideUp 0.6s 0.4s ease both;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .stat-num span { color: var(--green); }
+
+  .stat-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hero-image-side {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 45%;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .hero-image-side img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.25;
+    filter: saturate(0.3) contrast(1.2);
+  }
+
+  .hero-image-side::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--black) 0%, transparent 40%, transparent 70%, var(--black) 100%),
+                linear-gradient(180deg, var(--black) 0%, transparent 20%, transparent 80%, var(--black) 100%);
+    z-index: 1;
+  }
+
+  /* Car SVG illustration fallback */
+  .hero-car-art {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    opacity: 0.12;
+    width: 420px;
+  }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SECTION COMMON ────────────────────── */
+  section { padding: 100px 5%; }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .section-tag::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--green);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(38px, 5vw, 58px);
+    color: var(--white);
+    letter-spacing: 0.5px;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  .section-header { margin-bottom: 60px; }
+
+  /* ─── TICKER BAR ────────────────────────── */
+  .ticker {
+    background: var(--green);
+    color: var(--black);
+    padding: 12px 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .ticker-track {
+    display: flex;
+    gap: 0;
+    animation: ticker 25s linear infinite;
+    white-space: nowrap;
+  }
+
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .ticker-dot {
+    width: 6px;
+    height: 6px;
+    background: rgba(0,0,0,0.4);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── SERVICES ──────────────────────────── */
+  #services {
+    background: var(--deep);
+    position: relative;
+  }
+
+  #services::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .service-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 36px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--green), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .service-card:hover {
+    border-color: rgba(0,230,118,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(0,230,118,0.1);
+  }
+
+  .service-card:hover::before { opacity: 1; }
+
+  .service-icon {
+    width: 56px;
+    height: 56px;
+    background: rgba(0,230,118,0.08);
+    border: 1px solid rgba(0,230,118,0.2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    transition: all 0.3s;
+  }
+
+  .service-card:hover .service-icon {
+    background: rgba(0,230,118,0.15);
+    border-color: rgba(0,230,118,0.4);
+  }
+
+  .service-icon svg {
+    width: 28px;
+    height: 28px;
+    color: var(--green);
+  }
+
+  .service-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.3px;
+    margin-bottom: 10px;
+  }
+
+  .service-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--green);
+    text-decoration: none;
+    letter-spacing: 0.3px;
+  }
+
+  .service-link svg { width: 14px; height: 14px; transition: transform 0.2s; }
+  .service-card:hover .service-link svg { transform: translateX(4px); }
+
+  /* ─── WHY CHOOSE US ─────────────────────── */
+  #why {
+    background: var(--black);
+    position: relative;
+  }
+
+  .why-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .why-visual {
+    position: relative;
+  }
+
+  .why-visual-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .why-visual-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 50% 50%, rgba(0,230,118,0.06) 0%, transparent 70%),
+      linear-gradient(135deg, var(--card) 0%, #0a1a2e 100%);
+  }
+
+  .why-engine-art {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 40px;
+  }
+
+  .why-engine-art svg {
+    width: 180px;
+    height: 180px;
+    opacity: 0.7;
+  }
+
+  .why-badge-float {
+    position: absolute;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .why-badge-float.top-right {
+    top: -16px;
+    right: -16px;
+  }
+
+  .why-badge-float.bottom-left {
+    bottom: -16px;
+    left: -16px;
+  }
+
+  .badge-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(0,230,118,0.1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--green);
+  }
+
+  .badge-icon svg { width: 18px; height: 18px; }
+
+  .badge-text span:first-child {
+    display: block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .badge-text span:last-child {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .why-points {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 40px;
+  }
+
+  .why-point {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: all 0.3s;
+  }
+
+  .why-point:hover {
+    border-color: rgba(0,230,118,0.25);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  }
+
+  .why-point-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(0,230,118,0.08);
+    border: 1px solid rgba(0,230,118,0.2);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--green);
+  }
+
+  .why-point-icon svg { width: 22px; height: 22px; }
+
+  .why-point-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+    letter-spacing: 0.2px;
+  }
+
+  .why-point-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ─── TESTIMONIALS ──────────────────────── */
+  #reviews {
+    background: var(--deep);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #reviews::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .review-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 30px;
+    position: relative;
+    transition: all 0.3s;
+  }
+
+  .review-card:hover {
+    border-color: rgba(0,230,118,0.2);
+    transform: translateY(-3px);
+  }
+
+  .review-card.featured {
+    border-color: rgba(0,230,118,0.3);
+    background: linear-gradient(135deg, var(--card) 0%, rgba(0,230,118,0.04) 100%);
+  }
+
+  .review-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .reviewer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .reviewer-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--black);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .reviewer-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 2px;
+  }
+
+  .reviewer-meta {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .review-source {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+
+  .review-stars {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 14px;
+  }
+
+  .star {
+    color: #FFC107;
+    font-size: 16px;
+  }
+
+  .review-text {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.75;
+    font-style: italic;
+  }
+
+  .review-quote {
+    position: absolute;
+    top: 18px;
+    right: 24px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: rgba(0,230,118,0.05);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .overall-rating {
+    background: var(--card);
+    border: 1px solid rgba(0,230,118,0.3);
+    border-radius: 16px;
+    padding: 32px 40px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+
+  .rating-big {
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .rating-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .rating-num span { color: var(--green); }
+
+  .rating-stars-big {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    margin: 4px 0 6px;
+  }
+
+  .rating-stars-big .star { font-size: 20px; }
+
+  .rating-count {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .rating-bars {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .rating-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .rating-bar-track {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .rating-bar-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 3px;
+    transition: width 1s ease;
+  }
+
+  .rating-platform {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .platform-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* ─── CONTACT ───────────────────────────── */
+  #contact {
+    background: var(--black);
+  }
+
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 28px; }
+
+  .contact-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+
+  .contact-card:hover {
+    border-color: rgba(0,230,118,0.3);
+    transform: translateX(4px);
+  }
+
+  .contact-card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-card-icon svg { width: 22px; height: 22px; }
+  .icon-green { background: rgba(0,230,118,0.1); color: var(--green); }
+  .icon-wa { background: rgba(37,211,102,0.1); color: #25D366; }
+  .icon-blue { background: rgba(13,71,161,0.2); color: #4fc3f7; }
+
+  .contact-card-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+
+  .contact-card-value {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 0.3px;
+  }
+
+  .map-embed {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    height: 200px;
+    position: relative;
+    margin-top: 4px;
+  }
+
+  .map-embed iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    filter: saturate(0.4) invert(0.85) hue-rotate(180deg);
+    opacity: 0.8;
+  }
+
+  .map-pin-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  /* Contact Form */
+  .contact-form {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+  }
+
+  .form-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .form-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 30px;
+    line-height: 1.5;
+  }
+
+  .form-group { margin-bottom: 18px; }
+
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: rgba(0,230,118,0.4);
+    box-shadow: 0 0 0 3px rgba(0,230,118,0.06);
+  }
+
+  .form-select option { background: var(--panel); }
+
+  .form-textarea { resize: vertical; min-height: 100px; }
+
+  .form-submit {
+    width: 100%;
+    padding: 14px;
+    font-size: 15px;
+    border-radius: 8px;
+    margin-top: 8px;
+    cursor: pointer;
+    font-family: 'Barlow', sans-serif;
+  }
+
+  /* ─── FOOTER ────────────────────────────── */
+  footer {
+    background: var(--deep);
+    border-top: 1px solid var(--border);
+    padding: 60px 5% 30px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 50px;
+  }
+
+  .footer-brand p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 16px 0 24px;
+    max-width: 320px;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 10px;
+  }
+
+  .social-btn {
+    width: 38px;
+    height: 38px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .social-btn:hover {
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  .social-btn svg { width: 16px; height: 16px; }
+
+  .footer-col-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .footer-links a {
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .footer-links a:hover { color: var(--green); }
+
+  .footer-links a::before {
+    content: '›';
+    color: var(--green);
+    font-size: 16px;
+  }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-bottom strong { color: var(--green); }
+
+  /* ─── FLOATING WHATSAPP ─────────────────── */
+  .fab-wa {
+    position: fixed;
+    bottom: 28px;
+    right: 24px;
+    z-index: 999;
+    width: 58px;
+    height: 58px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 24px rgba(37,211,102,0.5);
+    animation: bounceIn 0.8s ease;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+  }
+
+  .fab-wa:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 32px rgba(37,211,102,0.65);
+  }
+
+  .fab-wa svg { width: 28px; height: 28px; color: white; }
+
+  .fab-wa::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid rgba(37,211,102,0.3);
+    animation: ripple 2s ease infinite;
+  }
+
+  @keyframes ripple {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.5); }
+  }
+
+  @keyframes bounceIn {
+    0% { transform: scale(0); opacity: 0; }
+    60% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* ─── STICKY MOBILE CALL BAR ────────────── */
+  .mobile-cta-bar {
+    display: none;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 998;
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    padding: 12px 16px;
+    gap: 10px;
+  }
+
+  .mobile-cta-bar .btn {
+    flex: 1;
+    justify-content: center;
+    padding: 13px;
+    font-size: 14px;
+    border-radius: 8px;
+  }
+
+  /* ─── SCROLL ANIMATIONS ─────────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── RESPONSIVE ────────────────────────── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .nav-cta .btn-outline { display: none; }
+
+    .hero-image-side { display: none; }
+
+    .why-layout { grid-template-columns: 1fr; gap: 40px; }
+    .why-visual { display: none; }
+
+    .contact-layout { grid-template-columns: 1fr; }
+
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+
+    .mobile-cta-bar { display: flex; }
+    body { padding-bottom: 80px; }
+
+    .fab-wa { bottom: 96px; }
+
+    .overall-rating { gap: 24px; }
+    .rating-platform { flex-direction: row; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 72px 5%; }
+    .hero-stats { gap: 24px; }
+    .hero-btns .btn { flex: 1; justify-content: center; }
+    .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+    .contact-form { padding: 24px 20px; }
+    .overall-rating { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ──────────────────────────── -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:#050709">
+        <circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
+        <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+      </svg>
+    </div>
+    <div class="nav-logo-text">
+      <span>LVDM Lusaka</span>
+      <span>Auto Mechanics</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="tel:+260000000000" class="btn btn-outline">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.58 3.44 2 2 0 0 1 3.55 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Call Now
+    </a>
+    <a href="https://wa.me/260000000000?text=Hello%2C%20I%20need%20auto%20repair%20services" class="btn btn-green" target="_blank">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-accent-line"></div>
+
+  <div class="hero-image-side">
+    <img src="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?w=1200&q=80" alt="Mechanic working on engine" loading="eager">
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">● Lusaka's Trusted Auto Repair</div>
+    <h1 class="hero-title">
+      Reliable Auto<br>Repair <span class="accent">Services</span>
+      <span class="line2">in Lusaka, Zambia</span>
+    </h1>
+    <p class="hero-sub">
+      <strong>Get back on the road — fast.</strong> We diagnose, fix, and service all vehicle types with expert mechanics, affordable pricing, and zero delays. Your car deserves the best care in Lusaka.
+    </p>
+    <div class="hero-btns">
+      <a href="tel:+260000000000" class="btn btn-green">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.58 3.44 2 2 0 0 1 3.55 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call Now — We Answer Fast
+      </a>
+      <a href="https://wa.me/260000000000?text=Hello%2C%20I%20need%20auto%20repair%20services" class="btn btn-wa" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        WhatsApp Us Now
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">10<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">500<span>+</span></div>
+        <div class="stat-label">Cars Repaired</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">24<span>/7</span></div>
+        <div class="stat-label">Emergency Service</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TICKER ────────────────────────────── -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="ticker-track">
+    <div class="ticker-item"><span class="ticker-dot"></span> ENGINE DIAGNOSTICS</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> BRAKE & SUSPENSION REPAIR</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> OIL CHANGE & MAINTENANCE</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> EMERGENCY REPAIRS</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> TRANSMISSION SERVICE</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> ELECTRICAL DIAGNOSTICS</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> FAST TURNAROUND</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> AFFORDABLE PRICING</div>
+    <!-- Duplicate for seamless loop -->
+    <div class="ticker-item"><span class="ticker-dot"></span> ENGINE DIAGNOSTICS</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> BRAKE & SUSPENSION REPAIR</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> OIL CHANGE & MAINTENANCE</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> EMERGENCY REPAIRS</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> TRANSMISSION SERVICE</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> ELECTRICAL DIAGNOSTICS</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> FAST TURNAROUND</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> AFFORDABLE PRICING</div>
+  </div>
+</div>
+
+<!-- ─── SERVICES ──────────────────────────── -->
+<section id="services">
+  <div class="section-header">
+    <div class="section-tag reveal">Our Services</div>
+    <h2 class="section-title reveal reveal-delay-1">What We Fix & Service</h2>
+    <p class="section-sub reveal reveal-delay-2">From quick oil changes to complex engine overhauls — our mechanics handle it all with speed and precision.</p>
+  </div>
+
+  <div class="services-grid">
+    <!-- Service 1 -->
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14M12 2v2M12 20v2M2 12h2M20 12h2"/>
+        </svg>
+      </div>
+      <div class="service-name">Engine Diagnostics</div>
+      <p class="service-desc">Advanced computer diagnostics to pinpoint exactly what's wrong — no guesswork, no wasted time. We read fault codes and test systems to give you a clear diagnosis fast.</p>
+      <a href="#contact" class="service-link">Book Diagnostic
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- Service 2 -->
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+        </svg>
+      </div>
+      <div class="service-name">Brake & Suspension Repair</div>
+      <p class="service-desc">Squeaky brakes or rough ride? We replace pads, rotors, calipers, and suspension components to keep your vehicle safe and smooth on Lusaka's roads.</p>
+      <a href="#contact" class="service-link">Get a Quote
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- Service 3 -->
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/><path d="M12 6v6l4 2"/>
+        </svg>
+      </div>
+      <div class="service-name">Oil Change & Maintenance</div>
+      <p class="service-desc">Regular oil changes, filter replacements, and full service checks to extend your engine's life and prevent costly breakdowns. Quick service — in and out in under an hour.</p>
+      <a href="#contact" class="service-link">Schedule Service
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- Service 4 -->
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+        </svg>
+      </div>
+      <div class="service-name">Emergency Repairs</div>
+      <p class="service-desc">Broken down on the road? We respond fast to emergency callouts across Lusaka. Don't get stranded — one WhatsApp and we're on our way to get you moving again.</p>
+      <a href="https://wa.me/260000000000?text=I%20have%20an%20emergency%20repair%20needed" class="service-link" target="_blank">Emergency WhatsApp
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- Service 5 -->
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/>
+        </svg>
+      </div>
+      <div class="service-name">Engine Repair & Rebuild</div>
+      <p class="service-desc">From minor repairs to full engine rebuilds — our experienced mechanics restore your engine's performance and reliability, backed by quality parts and expertise.</p>
+      <a href="#contact" class="service-link">Get Assessment
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- Service 6 -->
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+      </div>
+      <div class="service-name">Electrical & Wiring</div>
+      <p class="service-desc">Battery, alternator, starter motor, or wiring faults — we diagnose and repair all automotive electrical issues accurately so your vehicle's systems run properly.</p>
+      <a href="#contact" class="service-link">Book Now
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHY CHOOSE US ──────────────────────── -->
+<section id="why">
+  <div class="why-layout">
+    <div class="why-visual reveal">
+      <div class="why-visual-box">
+        <div class="why-engine-art">
+          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Engine illustration -->
+            <rect x="60" y="70" width="80" height="60" rx="8" fill="rgba(0,230,118,0.08)" stroke="rgba(0,230,118,0.3)" stroke-width="1.5"/>
+            <rect x="75" y="85" width="50" height="30" rx="4" fill="rgba(0,230,118,0.05)" stroke="rgba(0,230,118,0.2)" stroke-width="1"/>
+            <!-- Pistons -->
+            <rect x="80" y="55" width="12" height="20" rx="2" fill="rgba(0,230,118,0.1)" stroke="rgba(0,230,118,0.35)" stroke-width="1.5"/>
+            <rect x="108" y="55" width="12" height="20" rx="2" fill="rgba(0,230,118,0.1)" stroke="rgba(0,230,118,0.35)" stroke-width="1.5"/>
+            <!-- Exhaust pipes -->
+            <path d="M140 90 L160 90 L160 110 L150 110" stroke="rgba(0,230,118,0.3)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M60 90 L40 90 L40 110 L50 110" stroke="rgba(0,230,118,0.3)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Spark plugs -->
+            <circle cx="86" cy="52" r="4" fill="rgba(0,230,118,0.2)" stroke="rgba(0,230,118,0.5)" stroke-width="1.5"/>
+            <circle cx="114" cy="52" r="4" fill="rgba(0,230,118,0.2)" stroke="rgba(0,230,118,0.5)" stroke-width="1.5"/>
+            <!-- Center gears -->
+            <circle cx="100" cy="100" r="16" fill="none" stroke="rgba(0,230,118,0.25)" stroke-width="2" stroke-dasharray="4 3"/>
+            <circle cx="100" cy="100" r="6" fill="rgba(0,230,118,0.15)" stroke="rgba(0,230,118,0.4)" stroke-width="1.5"/>
+            <!-- Bolts -->
+            <circle cx="68" cy="78" r="3" fill="none" stroke="rgba(0,230,118,0.25)" stroke-width="1"/>
+            <circle cx="132" cy="78" r="3" fill="none" stroke="rgba(0,230,118,0.25)" stroke-width="1"/>
+            <circle cx="68" cy="122" r="3" fill="none" stroke="rgba(0,230,118,0.25)" stroke-width="1"/>
+            <circle cx="132" cy="122" r="3" fill="none" stroke="rgba(0,230,118,0.25)" stroke-width="1"/>
+            <!-- Oil lines -->
+            <path d="M75 130 Q75 150 100 150 Q125 150 125 130" stroke="rgba(0,230,118,0.15)" stroke-width="1.5" fill="none"/>
+          </svg>
+        </div>
+        <div class="why-badge-float top-right">
+          <div class="badge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+          <div class="badge-text">
+            <span>100%</span>
+            <span>Satisfaction</span>
+          </div>
+        </div>
+        <div class="why-badge-float bottom-left">
+          <div class="badge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div class="badge-text">
+            <span>24/7</span>
+            <span>Emergency</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-tag reveal">Why Choose Us</div>
+      <h2 class="section-title reveal reveal-delay-1">Lusaka's Most Trusted<br>Mechanics</h2>
+      <p class="section-sub reveal reveal-delay-2" style="margin-bottom:0">We're not just a garage — we're your long-term automotive partner. Here's why hundreds of Lusaka drivers trust us with their vehicles.</p>
+
+      <div class="why-points">
+        <div class="why-point reveal">
+          <div class="why-point-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <div class="why-point-title">Experienced & Certified Mechanics</div>
+            <p class="why-point-desc">Our team brings years of hands-on experience with all vehicle makes and models — Japanese, German, American, and local favourites.</p>
+          </div>
+        </div>
+        <div class="why-point reveal reveal-delay-1">
+          <div class="why-point-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="why-point-title">Fast Turnaround — No Long Waits</div>
+            <p class="why-point-desc">Most repairs completed same-day. We respect your time and get your vehicle back on the road as quickly as possible without cutting corners.</p>
+          </div>
+        </div>
+        <div class="why-point reveal reveal-delay-2">
+          <div class="why-point-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div>
+            <div class="why-point-title">Honest & Affordable Pricing</div>
+            <p class="why-point-desc">We quote upfront with no hidden charges. Competitive rates that are fair to Lusaka residents — quality service that doesn't break the bank.</p>
+          </div>
+        </div>
+        <div class="why-point reveal reveal-delay-3">
+          <div class="why-point-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <div class="why-point-title">Trusted Local Service</div>
+            <p class="why-point-desc">We're rooted right here in Lusaka. A local business you can count on — built on community trust, repeat customers, and word-of-mouth reputation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── REVIEWS ────────────────────────────── -->
+<section id="reviews">
+  <div class="section-header">
+    <div class="section-tag reveal">Customer Reviews</div>
+    <h2 class="section-title reveal reveal-delay-1">What Our Customers Say</h2>
+    <p class="section-sub reveal reveal-delay-2">Real feedback from real Lusaka drivers who trust us with their vehicles.</p>
+  </div>
+
+  <div class="overall-rating reveal">
+    <div class="rating-big">
+      <div class="rating-num">4.<span>8</span></div>
+      <div class="rating-stars-big">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <div class="rating-count">Overall Rating</div>
+    </div>
+    <div class="rating-bars">
+      <div class="rating-bar-row">
+        <span>5★</span>
+        <div class="rating-bar-track"><div class="rating-bar-fill" style="width:82%"></div></div>
+        <span>82%</span>
+      </div>
+      <div class="rating-bar-row">
+        <span>4★</span>
+        <div class="rating-bar-track"><div class="rating-bar-fill" style="width:12%"></div></div>
+        <span>12%</span>
+      </div>
+      <div class="rating-bar-row">
+        <span>3★</span>
+        <div class="rating-bar-track"><div class="rating-bar-fill" style="width:4%"></div></div>
+        <span>4%</span>
+      </div>
+      <div class="rating-bar-row">
+        <span>2★</span>
+        <div class="rating-bar-track"><div class="rating-bar-fill" style="width:1%"></div></div>
+        <span>1%</span>
+      </div>
+      <div class="rating-bar-row">
+        <span>1★</span>
+        <div class="rating-bar-track"><div class="rating-bar-fill" style="width:1%"></div></div>
+        <span>1%</span>
+      </div>
+    </div>
+    <div class="rating-platform">
+      <div class="platform-badge">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        Google Reviews
+      </div>
+      <div class="platform-badge">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color:#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        Facebook
+      </div>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card featured reveal">
+      <div class="review-quote">"</div>
+      <div class="review-top">
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background: linear-gradient(135deg, #00e676, #00b248);">C</div>
+          <div>
+            <div class="reviewer-name">Chanda Mwale</div>
+            <div class="reviewer-meta">Toyota Corolla Owner · Lusaka</div>
+          </div>
+        </div>
+        <div class="review-source">
+          <svg width="14" height="14" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          Google
+        </div>
+      </div>
+      <div class="review-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="review-text">My engine light came on and I was panicking. Called them and they diagnosed the problem within the hour. Clear explanation, fair price, fixed same day. Absolutely brilliant service — these guys know their work.</p>
+    </div>
+
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-quote">"</div>
+      <div class="review-top">
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background: linear-gradient(135deg, #2196F3, #0d47a1);">M</div>
+          <div>
+            <div class="reviewer-name">Mulenga Phiri</div>
+            <div class="reviewer-meta">Honda CR-V Owner · Woodlands</div>
+          </div>
+        </div>
+        <div class="review-source">
+          <svg width="14" height="14" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          Google
+        </div>
+      </div>
+      <div class="review-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="review-text">Brakes were grinding badly. Brought it in Monday morning, collected it the same afternoon. Price was very reasonable compared to other garages I checked. Will definitely be my regular mechanic from now on.</p>
+    </div>
+
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-quote">"</div>
+      <div class="review-top">
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background: linear-gradient(135deg, #ff9800, #e65100);">T</div>
+          <div>
+            <div class="reviewer-name">Thandiwe Banda</div>
+            <div class="reviewer-meta">Mazda CX-5 Owner · Kabulonga</div>
+          </div>
+        </div>
+        <div class="review-source">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color:#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Facebook
+        </div>
+      </div>
+      <div class="review-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="review-text">As a woman I was worried about being overcharged or misled, but these mechanics were honest and explained everything clearly. My car was fixed properly and the price was exactly what was quoted. Very trustworthy.</p>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-quote">"</div>
+      <div class="review-top">
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background: linear-gradient(135deg, #9c27b0, #4a148c);">K</div>
+          <div>
+            <div class="reviewer-name">Kondwani Tembo</div>
+            <div class="reviewer-meta">Nissan Navara Owner · Chilanga</div>
+          </div>
+        </div>
+        <div class="review-source">
+          <svg width="14" height="14" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          Google
+        </div>
+      </div>
+      <div class="review-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star" style="color:#444">★</span>
+      </div>
+      <p class="review-text">Brought my truck in for a full service before a long trip to Livingstone. Everything was done professionally. Only minor issue was a small wait but they called me to keep me updated. Would recommend to anyone.</p>
+    </div>
+
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-quote">"</div>
+      <div class="review-top">
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background: linear-gradient(135deg, #00bcd4, #006064);">B</div>
+          <div>
+            <div class="reviewer-name">Bwalya Mutale</div>
+            <div class="reviewer-meta">VW Polo Owner · Chelston</div>
+          </div>
+        </div>
+        <div class="review-source">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color:#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Facebook
+        </div>
+      </div>
+      <div class="review-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="review-text">Emergency breakdown late on a Friday evening. They actually responded on WhatsApp within minutes and were able to help me the same night. That kind of service is rare. My entire family will be using them going forward.</p>
+    </div>
+
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-quote">"</div>
+      <div class="review-top">
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background: linear-gradient(135deg, #f44336, #b71c1c);">N</div>
+          <div>
+            <div class="reviewer-name">Ngosa Sichilongo</div>
+            <div class="reviewer-meta">Isuzu D-Max Owner · Lusaka West</div>
+          </div>
+        </div>
+        <div class="review-source">
+          <svg width="14" height="14" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          Google
+        </div>
+      </div>
+      <div class="review-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="review-text">Best mechanics in Lusaka, no debate. I've been going there for 3 years and they've never let me down. Always transparent about what the car needs, never upsell unnecessary things. That honesty keeps me coming back.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ────────────────────────────── -->
+<section id="contact">
+  <div class="section-header">
+    <div class="section-tag reveal">Contact Us</div>
+    <h2 class="section-title reveal reveal-delay-1">Get Back On The Road Today</h2>
+    <p class="section-sub reveal reveal-delay-2">Call, WhatsApp, or fill in the form — we'll get back to you immediately.</p>
+  </div>
+
+  <div class="contact-layout">
+    <div class="contact-info reveal">
+      <a href="tel:+260000000000" class="contact-card">
+        <div class="contact-card-icon icon-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.58 3.44 2 2 0 0 1 3.55 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div>
+          <div class="contact-card-label">Call Us Directly</div>
+          <div class="contact-card-value">+260 000 000 000</div>
+        </div>
+      </a>
+
+      <a href="https://wa.me/260000000000?text=Hello%2C%20I%20need%20auto%20repair%20services" class="contact-card" target="_blank">
+        <div class="contact-card-icon icon-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        </div>
+        <div>
+          <div class="contact-card-label">WhatsApp Us</div>
+          <div class="contact-card-value">Message Us on WhatsApp</div>
+        </div>
+      </a>
+
+      <div class="contact-card" style="cursor:default">
+        <div class="contact-card-icon icon-blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="contact-card-label">Our Location</div>
+          <div class="contact-card-value">Lusaka, Zambia</div>
+        </div>
+      </div>
+
+      <div class="contact-card" style="cursor:default">
+        <div class="contact-card-icon icon-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <div class="contact-card-label">Working Hours</div>
+          <div class="contact-card-value">Mon–Sat: 07:00 – 18:00 · Emergency 24/7</div>
+        </div>
+      </div>
+
+      <!-- Map -->
+      <div class="map-embed">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d245596.7994944773!2d28.176290!3d-15.414719!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19408b3a4fe04c89%3A0x2a4aa59bd0ce1cd9!2sLusaka%2C%20Zambia!5e0!3m2!1sen!2szm!4v1699900000000"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="contact-form reveal reveal-delay-1">
+      <div class="form-title">Book a Service or Get a Quote</div>
+      <p class="form-sub">Fill in the form and we'll contact you within minutes during working hours.</p>
+
+      <div class="form-group">
+        <label class="form-label">Your Name</label>
+        <input type="text" class="form-input" placeholder="e.g. Chanda Mwale">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number</label>
+        <input type="tel" class="form-input" placeholder="+260 970 000 000">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Vehicle Make & Model</label>
+        <input type="text" class="form-input" placeholder="e.g. Toyota Corolla 2018">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Service Needed</label>
+        <select class="form-select">
+          <option value="">Select a service...</option>
+          <option>Engine Diagnostics</option>
+          <option>Brake & Suspension Repair</option>
+          <option>Oil Change & Maintenance</option>
+          <option>Emergency Repair</option>
+          <option>Engine Repair / Rebuild</option>
+          <option>Electrical & Wiring</option>
+          <option>General Service / Inspection</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Describe the Problem (Optional)</label>
+        <textarea class="form-textarea" placeholder="Tell us what's happening with your vehicle..."></textarea>
+      </div>
+      <button type="button" class="btn btn-green form-submit" onclick="handleSubmit(this)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Send Message — We'll Call You Back
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#hero" class="nav-logo" style="display:inline-flex; margin-bottom: 0;">
+        <div class="nav-logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:#050709; width:22px; height:22px;">
+            <circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+          </svg>
+        </div>
+        <div class="nav-logo-text">
+          <span>LVDM Lusaka</span>
+          <span>Auto Mechanics</span>
+        </div>
+      </a>
+      <p>Lusaka's trusted auto repair specialists. We keep your vehicle running at its best — fast, honest, and affordable service every time.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://wa.me/260000000000" class="social-btn" aria-label="WhatsApp" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#services">Engine Diagnostics</a></li>
+        <li><a href="#services">Brake & Suspension</a></li>
+        <li><a href="#services">Oil Change & Service</a></li>
+        <li><a href="#services">Emergency Repairs</a></li>
+        <li><a href="#services">Electrical Repairs</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#why">Why Choose Us</a></li>
+        <li><a href="#reviews">Customer Reviews</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="tel:+260000000000">Call Now</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 <strong>Lusaka Vehicle Diagnosis & Auto Mechanics</strong>. All rights reserved.</span>
+    <span>Lusaka, Zambia · Open Mon–Sat 07:00–18:00 · <strong>Emergency 24/7</strong></span>
+  </div>
+</footer>
+
+<!-- ─── FLOATING WHATSAPP ─────────────────── -->
+<a href="https://wa.me/260000000000?text=Hello%2C%20I%20need%20auto%20repair%20services" class="fab-wa" target="_blank" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- ─── STICKY MOBILE CTA ─────────────────── -->
+<div class="mobile-cta-bar">
+  <a href="tel:+260000000000" class="btn btn-outline">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.58 3.44 2 2 0 0 1 3.55 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Call Now
+  </a>
+  <a href="https://wa.me/260000000000?text=Hello%2C%20I%20need%20auto%20repair%20services" class="btn btn-wa" target="_blank">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+    WhatsApp Now
+  </a>
+</div>
+
+<!-- ─── JAVASCRIPT ─────────────────────────── -->
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Rating bar animation on scroll
+  const bars = document.querySelectorAll('.rating-bar-fill');
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.width = entry.target.style.width;
+        barObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  bars.forEach(bar => {
+    const targetWidth = bar.style.width;
+    bar.style.width = '0%';
+    bar.style.transition = 'width 1.2s ease';
+    barObserver.observe(bar);
+    setTimeout(() => { bar.style.width = targetWidth; }, 300);
+  });
+
+  // Form submit handler
+  function handleSubmit(btn) {
+    btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Message Sent — We'll Be In Touch!`;
+    btn.style.background = '#00c05a';
+    btn.disabled = true;
+  }
+
+  // Smooth anchor scroll
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
